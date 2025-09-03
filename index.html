@@ -1,0 +1,1119 @@
+<!-- Minimalist Modern Portfolio — extended
+     Enlarged layout, more projects (with picture + name), improved spacing and styling.
+     Keep existing color palette and left-panel design. Replace placeholders with your real info.
+     Save as `index.html` and open in a browser.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Amir.Mahdi Sultani — Portfolio</title>
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap"
+			rel="stylesheet" />
+		<style>
+			/* --- Minimalist system (extended) --- */
+			:root {
+				--bg: #0b0d10; /* page background */
+				--panel: #0f1316; /* left panel */
+				--card: #0f1518; /* card background */
+				--muted: #9aa3ad; /* muted text */
+				--accent: #ff7a66; /* warm coral accent */
+				--accent-2: #6ad3c8; /* calm teal for subtle contrast */
+				--max-w: 1200px;
+				--gap: 28px;
+				color-scheme: dark;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+			html,
+			body {
+				height: 100%;
+				margin: 0;
+			}
+			body {
+				font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+					"Helvetica Neue", Arial;
+				background: var(--bg);
+				color: #e9eef6;
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
+				padding: 28px;
+				display: flex;
+				justify-content: center;
+				align-items: flex-start;
+			}
+
+			.container {
+				width: 100%;
+				max-width: var(--max-w);
+				display: grid;
+				grid-template-columns: 320px 1fr;
+				gap: var(--gap);
+			}
+
+			/* LEFT NAV / PERSONAL */
+			.panel {
+				background: linear-gradient(180deg, var(--panel), #0d1113);
+				overflow-y: scroll;
+				border-radius: 14px;
+				padding: 16px;
+				position: sticky;
+				top: 28px;
+				height: calc(100vh - 56px);
+				display: flex;
+				overflow-x: hidden;
+				flex-direction: column;
+				gap: 18px;
+			}
+			.logo {
+				font-weight: 900;
+				font-size: 22px;
+				letter-spacing: 0.6px;
+				color: var(--accent);
+			}
+			.role {
+				font-size: 13px;
+				color: var(--muted);
+			}
+
+			.portrait {
+				width: 100%;
+				height: 180px;
+				display: grid;
+				place-items: center;
+			}
+			.portrait .initial {
+				height: 13rem;
+				width: 13rem;
+				background: linear-gradient(180deg, #081216, #0b1013);
+			}
+			.portrait .initial img {
+				border-radius: 2rem;
+				width: 100%;
+				height: 100%;
+			}
+
+			.contact {
+				margin-top: auto;
+			}
+			.contact a {
+				display: block;
+				color: var(--muted);
+				text-decoration: none;
+				padding: 10px 0;
+				border-top: 1px dashed rgba(255, 255, 255, 0.02);
+			}
+			.contact a:first-child {
+				border-top: 0;
+			}
+			.contact a strong {
+				color: #fff;
+			}
+
+			/* MAIN CONTENT */
+			main {
+				min-height: 60vh;
+			}
+			.hero {
+				display: flex;
+				flex-direction: column;
+				gap: 16px;
+				padding: 6px 6px 18px 6px;
+			}
+
+			.big-title {
+				font-weight: 900;
+				font-size: 56px;
+				line-height: 1;
+				letter-spacing: -1px;
+			}
+			.subtitle {
+				color: var(--muted);
+				max-width: 65%;
+				font-size: 16px;
+			}
+
+			/* split actions row */
+			.actions-row {
+				display: flex;
+				gap: 12px;
+				align-items: center;
+				margin-top: 8px;
+			}
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				padding: 12px 16px;
+				border-radius: 12px;
+				font-weight: 600;
+				border: 0;
+				cursor: pointer;
+			}
+			.btn-ghost {
+				background: transparent;
+				color: var(--muted);
+				border: 1px solid rgba(255, 255, 255, 0.03);
+			}
+			.btn-accent {
+				background: linear-gradient(90deg, var(--accent), #ff846f);
+				color: #081018;
+			}
+
+			/* Projects section: larger cards, image + name */
+			.section {
+				margin-top: 28px;
+			}
+			.section h3 {
+				margin: 0 0 16px 0;
+				font-size: 20px;
+			}
+
+			.projects {
+				display: grid;
+				grid-template-columns: repeat(2, 1fr);
+				gap: 22px;
+			}
+
+			.proj-large {
+				background: var(--card);
+				border-radius: 14px;
+				padding: 20px;
+				border-left: 6px solid rgba(255, 255, 255, 0.02);
+				transition: transform 0.18s ease, box-shadow 0.18s ease,
+					border-left-color 0.18s ease;
+				display: flex;
+				gap: 18px;
+				align-items: flex-start;
+			}
+			.proj-large:hover {
+				transform: translateY(-6px);
+				box-shadow: 0 28px 70px rgba(2, 6, 10, 0.6);
+				border-left-color: var(--accent);
+			}
+
+			.thumb {
+				width: 160px;
+				height: 110px;
+				border-radius: 10px;
+				flex: 0 0 160px;
+				overflow: hidden;
+				border: 1px solid rgba(255, 255, 255, 0.03);
+				display: grid;
+				place-items: center;
+				background: linear-gradient(135deg, var(--accent-2), var(--accent));
+				color: #041217;
+				font-weight: 800;
+				font-size: 18px;
+			}
+			.proj-content {
+				flex: 1;
+			}
+			.proj-title {
+				font-weight: 800;
+				font-size: 18px;
+				margin: 0;
+			}
+			.proj-name {
+				color: var(--muted);
+				font-size: 13px;
+				margin-top: 6px;
+			}
+			.proj-desc {
+				color: var(--muted);
+				margin-top: 10px;
+				font-size: 14px;
+			}
+			.proj-meta {
+				display: flex;
+				gap: 10px;
+				margin-top: 14px;
+				flex-wrap: wrap;
+				align-items: center;
+			}
+			.chip {
+				font-size: 12px;
+				padding: 6px 10px;
+				border-radius: 999px;
+				background: rgba(255, 255, 255, 0.02);
+				color: var(--muted);
+			}
+			.proj-links {
+				margin-left: auto;
+				display: flex;
+				gap: 8px;
+			}
+			.link-btn {
+				background: transparent;
+				border: 1px solid rgba(255, 255, 255, 0.03);
+				padding: 8px 12px;
+				border-radius: 8px;
+				color: var(--muted);
+				font-weight: 600;
+			}
+
+			/* more projects full-width row for featured */
+			.projects .full {
+				grid-column: 1 / -1;
+			}
+			.proj-large.full {
+				padding: 26px;
+			}
+
+			/* single column for smaller screens */
+			@media (max-width: 980px) {
+				.container {
+					grid-template-columns: 1fr;
+				}
+				.panel {
+					position: relative;
+					height: auto;
+					order: 2;
+				}
+				main {
+					order: 1;
+				}
+				.projects {
+					grid-template-columns: 1fr;
+				}
+				.big-title {
+					font-size: 40px;
+				}
+				.thumb {
+					width: 120px;
+					height: 90px;
+					flex: 0 0 120px;
+				}
+			}
+
+			/* Skills block with minimalist bars */
+			.skills {
+				display: flex;
+				flex-direction: column;
+				gap: 10px;
+				margin-top: 16px;
+			}
+			.skill {
+				display: flex;
+				flex-direction: column;
+			}
+			.skill .line {
+				height: 10px;
+				background: rgba(255, 255, 255, 0.03);
+				border-radius: 100px;
+				overflow: hidden;
+			}
+			.skill .line > i {
+				display: block;
+				height: 100%;
+				background: linear-gradient(90deg, var(--accent-2), var(--accent));
+				width: 40%;
+			}
+			.skill-label {
+				display: flex;
+				justify-content: space-between;
+				color: var(--muted);
+				font-size: 13px;
+			}
+
+			/* resume-like experience list - clean */
+			.experience {
+				margin-top: 18px;
+			}
+			.exp-item {
+				display: flex;
+				gap: 12px;
+				padding: 14px;
+				border-radius: 10px;
+				background: linear-gradient(
+					180deg,
+					rgba(255, 255, 255, 0.01),
+					transparent
+				);
+				border: 1px solid rgba(255, 255, 255, 0.02);
+			}
+			.exp-item h4 {
+				margin: 0;
+				font-size: 15px;
+			}
+			.exp-item p {
+				margin: 6px 0 0 0;
+				color: var(--muted);
+				font-size: 13px;
+			}
+
+			/* footer */
+			.foot {
+				margin-top: 28px;
+				color: var(--muted);
+				font-size: 13px;
+				text-align: center;
+			}
+
+			/* modal */
+			.modal-backdrop {
+				position: fixed;
+				inset: 0;
+				background: rgba(0, 0, 0, 0.6);
+				display: none;
+				align-items: center;
+				justify-content: center;
+				padding: 20px;
+			}
+			.modal {
+				width: 100%;
+				max-width: 820px;
+				background: var(--card);
+				border-radius: 12px;
+				padding: 20px;
+				border: 1px solid rgba(255, 255, 255, 0.03);
+			}
+
+			/* micro interactions */
+			a,
+			button {
+				transition: all 0.14s ease;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="container">
+			<!-- LEFT PANEL -->
+			<aside class="panel" aria-label="profile panel">
+				<div>
+					<div class="logo">Amir.Mahdi Sultani</div>
+					<div class="role">
+						Frontend Developer • UI&UX Designer • Graphist&Editor
+					</div>
+				</div>
+
+				<div class="portrait">
+					<div class="initial">
+						<img src="photo_2025-08-15_20-13-33.jpg" alt="" />
+					</div>
+				</div>
+
+				<p style="color: var(--muted); line-height: 1.5">
+					I’m a passionate developer who loves creating clean and functional
+					projects. Always curious, always learning, and always improving.
+				</p>
+
+				<div class="skills">
+					<div class="skill">
+						<div class="skill-label">
+							<span>HTML &amp; CSS</span><span>98%</span>
+						</div>
+						<div class="line"><i style="width: 98%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label">
+							<span>JavaScript</span><span>90%</span>
+						</div>
+						<div class="line"><i style="width: 90%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label"><span>C++</span><span>30%</span></div>
+						<div class="line"><i style="width: 30%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label"><span>Python</span><span>50%</span></div>
+						<div class="line"><i style="width: 50%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label"><span>React</span><span>65%</span></div>
+						<div class="line"><i style="width: 65%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label"><span>Electron</span><span>55%</span></div>
+						<div class="line"><i style="width: 55%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label">
+							<span>React Native</span><span>60%</span>
+						</div>
+						<div class="line"><i style="width: 60%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label"><span>Nodejs</span><span>40%</span></div>
+						<div class="line"><i style="width: 40%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label"><span>Pixijs</span><span>70%</span></div>
+						<div class="line"><i style="width: 70%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label"><span>English</span><span>85%</span></div>
+						<div class="line"><i style="width: 85%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label">
+							<span>Photo shop</span><span>90%</span>
+						</div>
+						<div class="line"><i style="width: 90%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label">
+							<span>Corel draw</span><span>80%</span>
+						</div>
+						<div class="line"><i style="width: 80%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label">
+							<span>Illustrator</span><span>85%</span>
+						</div>
+						<div class="line"><i style="width: 85%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label"><span>Premier</span><span>80%</span></div>
+						<div class="line"><i style="width: 80%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label">
+							<span>QuickBooks</span><span>88%</span>
+						</div>
+						<div class="line"><i style="width: 88%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label">
+							<span>ZohoBooks</span><span>87%</span>
+						</div>
+						<div class="line"><i style="width: 87%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label">
+							<span>Megatronic</span><span>85%</span>
+						</div>
+						<div class="line"><i style="width: 85%"></i></div>
+					</div>
+					<div class="skill">
+						<div class="skill-label">
+							<span>Electronic</span><span>90%</span>
+						</div>
+						<div class="line"><i style="width: 90%"></i></div>
+					</div>
+				</div>
+
+				<div class="experience">
+					<div class="exp-item">
+						<div style="flex: 1">
+							<h4>Available for projects</h4>
+							<p style="margin: 6px 0 0 0">
+								Open to freelance and remote opportunities — let’s build
+								something useful.
+							</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="contact">
+					<a href="mailto:youremail@example.com"
+						><strong>Email:</strong>amirmahdisultani65@gmail.com</a
+					>
+					<a href="https://github.com/yourname" target="_blank"
+						><strong>GitHub:</strong>github.com/amirmahdi1390</a
+					>
+					<a href="#contact"><strong>Contact:</strong>+93796910128</a>
+				</div>
+			</aside>
+
+			<!-- MAIN -->
+			<main>
+				<section class="hero">
+					<div class="big-title">Design-focused code. Fast execution.</div>
+					<div class="subtitle">
+						My goal is to build applications that are not only functional but
+						also intuitive and visually engaging. focused and highlight what you
+						do and what you want to build.
+					</div>
+
+					<div class="actions-row">
+						<button class="btn btn-accent" onclick="scrollToId('projects')">
+							See projects
+						</button>
+						<button class="btn btn-ghost" onclick="scrollToId('contact')">
+							Contact
+						</button>
+					</div>
+				</section>
+
+				<section id="projects" class="section">
+					<h3>Projects</h3>
+					<div class="projects">
+						<!-- Project 1 -->
+						<article class="proj-large">
+							<div class="thumb" aria-hidden="true">
+								<!-- inline svg placeholder image -->
+								<!-- <svg
+									width="160"
+									height="110"
+									viewBox="0 0 160 110"
+									xmlns="http://www.w3.org/2000/svg"
+									preserveAspectRatio="none">
+									<defs>
+										<linearGradient id="g1" x1="0" x2="1">
+											<stop stop-color="#6ad3c8" offset="0" />
+											<stop stop-color="#ff7a66" offset="1" />
+										</linearGradient>
+									</defs>
+									<rect width="160" height="110" fill="url(#g1)" />
+									<text
+										x="50%"
+										y="54%"
+										dominant-baseline="middle"
+										text-anchor="middle"
+										font-size="28"
+										font-weight="700"
+										fill="#041217">
+										CC
+									</text>
+								</svg> -->
+								<img
+									src="miah.png"
+									alt=""
+									style="width: 160px; height: 110px; object-fit: cover" />
+							</div>
+
+							<div class="proj-content">
+								<div class="proj-title">Miah-Books</div>
+								<div class="proj-name">
+									A accounting app to manage your stocks
+								</div>
+								<div class="proj-desc">
+									An intelligent accounting application designed to simplify
+									financial management, track inventory, and provide businesses
+									with smarter stock control.
+								</div>
+								<div class="proj-meta">
+									<span class="chip">JavaScript</span>
+									<span class="chip">HTML5</span>
+									<span class="chip">Algorithms</span>
+									<div class="proj-links">
+										<a
+											class="link-btn"
+											href="https://miah-books.netlify.app"
+											target="_blank"
+											>Code</a
+										>
+										<button class="link-btn" onclick="openModal(1)">
+											Details
+										</button>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<!-- Project 2 -->
+						<article class="proj-large">
+							<div class="thumb" aria-hidden="true">
+								<!-- <svg
+									width="160"
+									height="110"
+									viewBox="0 0 160 110"
+									xmlns="http://www.w3.org/2000/svg"
+									preserveAspectRatio="none">
+									<defs>
+										<linearGradient id="g2" x1="0" x2="1">
+											<stop stop-color="#6ad3c8" offset="0" />
+											<stop stop-color="#ff7a66" offset="1" />
+										</linearGradient>
+									</defs>
+									<rect width="160" height="110" fill="url(#g2)" />
+									<text
+										x="50%"
+										y="54%"
+										dominant-baseline="middle"
+										text-anchor="middle"
+										font-size="28"
+										font-weight="700"
+										fill="#041217">
+										CC
+									</text>
+								</svg> -->
+								<img
+									src="cryp.png"
+									alt=""
+									style="width: 160px; height: 110px; object-fit: cover" />
+							</div>
+
+							<div class="proj-content">
+								<div class="proj-title">Crypto Converter</div>
+								<div class="proj-name">Live crypto → Currencies converter</div>
+								<div class="proj-desc">
+									"A sleek web tool that allows users to seamlessly convert
+									cryptocurrencies into fiat currencies — and vice versa — with
+									real-time exchange rates
+								</div>
+								<div class="proj-meta">
+									<span class="chip">Vanila js</span>
+									<span class="chip">API</span>
+									<span class="chip">Algorithms</span>
+									<div class="proj-links">
+										<a
+											class="link-btn"
+											href="https://crypto-converter01.netlify.app"
+											target="_blank"
+											>Code</a
+										>
+										<button class="link-btn" onclick="openModal(2)">
+											Details
+										</button>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<!-- Project 3 -->
+						<article class="proj-large">
+							<div class="thumb" aria-hidden="true">
+								<!-- <svg
+									width="160"
+									height="110"
+									viewBox="0 0 160 110"
+									xmlns="http://www.w3.org/2000/svg"
+									preserveAspectRatio="none">
+									<defs>
+										<linearGradient id="g3" x1="0" x2="1">
+											<stop stop-color="#6ad3c8" offset="0" />
+											<stop stop-color="#ff7a66" offset="1" />
+										</linearGradient>
+									</defs>
+									<rect width="160" height="110" fill="url(#g3)" />
+									<text
+										x="50%"
+										y="54%"
+										dominant-baseline="middle"
+										text-anchor="middle"
+										font-size="28"
+										font-weight="700"
+										fill="#041217">
+										VG
+									</text>
+								</svg> -->
+								<img
+									src="elec.png"
+									alt=""
+									style="width: 160px; height: 110px; object-fit: cover" />
+							</div>
+
+							<div class="proj-content">
+								<div class="proj-title">ElectricMod</div>
+								<div class="proj-name">
+									Interactive world of Megatronic for learners
+								</div>
+								<div class="proj-desc">
+									A specialized platform for electronics enthusiasts to buy,
+									sell, and explore Arduino components — complete with
+									comprehensive documentation and guides.
+								</div>
+								<div class="proj-meta">
+									<span class="chip">JavaScript</span>
+									<span class="chip">HTML5</span>
+									<span class="chip">Accessibility</span>
+									<div class="proj-links">
+										<a
+											class="link-btn"
+											href="https://electricmod.netlify.app/"
+											target="_blank"
+											>Demo</a
+										>
+										<button class="link-btn" onclick="openModal(3)">
+											Details
+										</button>
+									</div>
+								</div>
+							</div>
+						</article>
+                        <article class="proj-large">
+							<div class="thumb" aria-hidden="true">
+								<!-- <svg
+									width="160"
+									height="110"
+									viewBox="0 0 160 110"
+									xmlns="http://www.w3.org/2000/svg"
+									preserveAspectRatio="none">
+									<defs>
+										<linearGradient id="g3" x1="0" x2="1">
+											<stop stop-color="#6ad3c8" offset="0" />
+											<stop stop-color="#ff7a66" offset="1" />
+										</linearGradient>
+									</defs>
+									<rect width="160" height="110" fill="url(#g3)" />
+									<text
+										x="50%"
+										y="54%"
+										dominant-baseline="middle"
+										text-anchor="middle"
+										font-size="28"
+										font-weight="700"
+										fill="#041217">
+										VG
+									</text>
+								</svg> -->
+								<img
+									src="pho.png"
+									alt=""
+									style="width: 160px; height: 110px; object-fit: cover" />
+							</div>
+
+							<div class="proj-content">
+								<div class="proj-title">Phonify</div>
+								<div class="proj-name">
+									 leisten relax and enjoy
+								</div>
+								<div class="proj-desc">
+									A simple yet stylish web-based music player that allows users to play, pause, skip, and control their favorite tracks with ease. It features a clean interface, smooth animations, and basic functionalities like progress tracking and volume control, making listening more enjoyable.
+								</div>
+								<div class="proj-meta">
+									<span class="chip">JavaScript</span>
+									<span class="chip">UX</span>
+									<span class="chip">Phonks</span>
+									<div class="proj-links">
+										<a
+											class="link-btn"
+											href="https://phonkify.netlify.app/"
+											target="_blank"
+											>Demo</a
+										>
+										<button class="link-btn" onclick="openModal(7)">
+											Details
+										</button>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<!-- Project 4 (featured full width) -->
+						<article class="proj-large full">
+							<div class="thumb" aria-hidden="true">
+								<!-- <svg
+									width="160"
+									height="110"
+									viewBox="0 0 160 110"
+									xmlns="http://www.w3.org/2000/svg"
+									preserveAspectRatio="none">
+									<defs>
+										<linearGradient id="g4" x1="0" x2="1">
+											<stop stop-color="#6ad3c8" offset="0" />
+											<stop stop-color="#ff7a66" offset="1" />
+										</linearGradient>
+									</defs>
+									<rect width="160" height="110" fill="url(#g4)" />
+									<text
+										x="50%"
+										y="54%"
+										dominant-baseline="middle"
+										text-anchor="middle"
+										font-size="28"
+										font-weight="700"
+										fill="#041217">
+										PD
+									</text>
+								</svg> -->
+								<img
+									src="port.png"
+									alt=""
+									style="width: 160px; height: 110px; object-fit: cover" />
+							</div>
+
+							<div class="proj-content">
+								<div class="proj-title">Portfolio Platform</div>
+								<div class="proj-name">
+									A platform where creators add and showcase portfolios
+								</div>
+								<div class="proj-desc">
+									A full-featured portfolio site built with a clean admin area
+									for creators to upload projects, descriptions and images.
+									Focused on performance and simplicity.
+								</div>
+								<div class="proj-meta">
+									<span class="chip">Full-stack</span>
+									<span class="chip">Performance</span>
+									<span class="chip">UX</span>
+									<span class="chip">React</span>
+									<div class="proj-links">
+										<a
+											class="link-btn"
+											href="https://portocode.netlify.app/"
+											target="_blank"
+											>Live</a
+										>
+										<button class="link-btn" onclick="openModal(4)">
+											Details
+										</button>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<!-- Project 5 -->
+						<article class="proj-large">
+							<div class="thumb" aria-hidden="true">
+								<!-- <svg
+									width="160"
+									height="110"
+									viewBox="0 0 160 110"
+									xmlns="http://www.w3.org/2000/svg"
+									preserveAspectRatio="none">
+									<defs>
+										<linearGradient id="g5" x1="0" x2="1">
+											<stop stop-color="#6ad3c8" offset="0" />
+											<stop stop-color="#ff7a66" offset="1" />
+										</linearGradient>
+									</defs>
+									<rect width="160" height="110" fill="url(#g5)" />
+									<text
+										x="50%"
+										y="54%"
+										dominant-baseline="middle"
+										text-anchor="middle"
+										font-size="28"
+										font-weight="700"
+										fill="#041217">
+										VT
+									</text>
+								</svg> -->
+								<img
+									src="spel.png"
+									alt=""
+									style="width: 160px; height: 110px; object-fit: cover" />
+							</div>
+
+							<div class="proj-content">
+								<div class="proj-title">Typing Trainer</div>
+								<div class="proj-name">
+									Your fingers will improve Knowledge and stability
+								</div>
+								<div class="proj-desc">
+									An educational application that helps users improve English
+									proficiency while mastering ten-finger typing skills through
+									interactive exercises.
+								</div>
+								<div class="proj-meta">
+									<span class="chip">Vanilla JS</span>
+									<span class="chip">UX</span>
+									<div class="proj-links">
+										<a
+											class="link-btn"
+											href="https://word-spelling-competition.netlify.app/"
+											target="_blank"
+											>Demo</a
+										>
+										<button class="link-btn" onclick="openModal(5)">
+											Details
+										</button>
+									</div>
+								</div>
+							</div>
+						</article>
+
+						<!-- Project 6 -->
+						<article class="proj-large">
+							<div class="thumb" aria-hidden="true">
+								<!-- <svg
+									width="160"
+									height="110"
+									viewBox="0 0 160 110"
+									xmlns="http://www.w3.org/2000/svg"
+									preserveAspectRatio="none">
+									<defs>
+										<linearGradient id="g6" x1="0" x2="1">
+											<stop stop-color="#6ad3c8" offset="0" />
+											<stop stop-color="#ff7a66" offset="1" />
+										</linearGradient>
+									</defs>
+									<rect width="160" height="110" fill="url(#g6)" />
+									<text
+										x="50%"
+										y="54%"
+										dominant-baseline="middle"
+										text-anchor="middle"
+										font-size="28"
+										font-weight="700"
+										fill="#041217">
+										CV
+									</text>
+								</svg> -->
+								<img
+									src="cof.png"
+									alt=""
+									style="width: 160px; height: 110px; object-fit: cover" />
+							</div>
+
+							<div class="proj-content">
+								<div class="proj-title">Coffoper</div>
+								<div class="proj-name">
+									Only by drinking a Coffee can you start your day.
+								</div>
+								<div class="proj-desc">
+									An educational application that helps users improve English
+									proficiency while mastering ten-finger typing skills through
+									interactive exercises.
+								</div>
+								<div class="proj-meta">
+									<span class="chip">UX</span>
+									<span class="chip">HTML5</span>
+									<span class="chip">JavaScript</span>
+									<div class="proj-links">
+										<a
+											class="link-btn"
+											href="https://coffoper.netlify.app/"
+											target="_blank"
+											>Examples</a
+										>
+										<button class="link-btn" onclick="openModal(6)">
+											Details
+										</button>
+									</div>
+								</div>
+							</div>
+						</article>
+					</div>
+				</section>
+
+				<section id="contact" class="section">
+					<h3>Contact</h3>
+					<div
+						style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px">
+						<a
+							class="btn btn-accent"
+							href="mailto:amirmahdisulltani65@gmail.com"
+							>Email me</a
+						>
+						<a
+							class="btn btn-ghost"
+							href="https://github.com/amirmahdi1390"
+							target="_blank"
+							>GitHub</a
+						>
+					</div>
+
+					<div class="foot">
+                        &copy; 2025 ~Amir.Mahdi Sultani. All rights reserved.
+                    </div>
+				</section>
+			</main>
+		</div>
+
+		<!-- Modal (extended) -->
+		<div id="modalBackdrop" class="modal-backdrop">
+			<div
+				class="modal"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="modalTitle">
+				<div
+					style="
+						display: flex;
+						justify-content: space-between;
+						align-items: center;
+					">
+					<div>
+						<h3 id="modalTitle">Title</h3>
+						<p id="modalDesc" style="color: var(--muted)">Description</p>
+					</div>
+					<button class="link-btn" onclick="closeModal()">Close</button>
+				</div>
+				<div
+					id="modalTags"
+					style="
+						margin-top: 12px;
+						display: flex;
+						gap: 8px;
+						flex-wrap: wrap;
+					"></div>
+				<div style="margin-top: 12px">
+					<a id="modalLink" class="link-btn" href="#" target="_blank"
+						>View Code / Live</a
+					>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			const projects = {
+				1: {
+					title: "Miah-Books",
+					desc: `An intelligent accounting application designed to simplify
+									financial management, track inventory, and provide businesses
+									with smarter stock control.ed.`,
+					tags: ["JavaScript", "HTML5", "Algorithms"],
+					link: "https://miah-books.netlify.app/",
+				},
+				2: {
+					title: "Crypto Converter",
+					desc: `A sleek web tool that allows users to seamlessly convert
+									cryptocurrencies into fiat currencies — and vice versa — with
+									real-time exchange rates`,
+					tags: ["Vanila js", "API", "Algorithms"],
+					link: "https://crypto-converter01.netlify.app",
+				},
+				3: {
+					title: "ElectricMod",
+					desc: `A specialized platform for electronics enthusiasts to buy,
+									sell, and explore Arduino components — complete with
+									comprehensive documentation and guides.`,
+					tags: ["JavaScript", "Accessibility", "UX"],
+					link: "https://electricmod.netlify.app/",
+				},
+				4: {
+					title: "Portfolio Platform",
+					desc: "A platform for creators to add and manage portfolios with image uploads and profiles.",
+					tags: ["Full-stack", "Performance", "UX","React"],
+					link: "https://portocode.netlify.app/",
+				},
+				5: {
+					title: "Typing Trainer",
+					desc: `An educational application that helps users improve English
+									proficiency while mastering ten-finger typing skills through
+									interactive exercises.`,
+					tags: ["Vanilla JS", "UX"],
+					link: "https://word-spelling-competition.netlify.app/",
+				},
+				6: {
+					title: "Coffoper",
+					desc: `An educational application that helps users improve English
+									proficiency while mastering ten-finger typing skills through
+									interactive exercises.`,
+					tags: ["HTML","UX", "Javascript"],
+					link: "#",
+				},
+                7: {
+					title: "Phonkify",
+					desc: `A simple yet stylish web-based music player that allows users to play, pause, skip, and control their favorite tracks with ease. It features a clean interface, smooth animations, and basic functionalities like progress tracking and volume control, making listening more enjoyable.`,
+					tags: ["Phonks","UX", "Javascript"],
+					link: "https://phonkify.netlify.app",
+				},
+
+			};
+
+			function openModal(id) {
+				const p = projects[id];
+				if (!p) return;
+				document.getElementById("modalTitle").textContent = p.title;
+				document.getElementById("modalDesc").textContent = p.desc;
+				const tags = document.getElementById("modalTags");
+				tags.innerHTML = "";
+				p.tags.forEach((t) => {
+					const s = document.createElement("span");
+					s.className = "chip";
+					s.textContent = t;
+					tags.appendChild(s);
+				});
+				const link = document.getElementById("modalLink");
+				link.href = p.link;
+				document.getElementById("modalBackdrop").style.display = "flex";
+			}
+			function closeModal() {
+				document.getElementById("modalBackdrop").style.display = "none";
+			}
+			function scrollToId(id) {
+				document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+			}
+		</script>
+	</body>
+</html>
